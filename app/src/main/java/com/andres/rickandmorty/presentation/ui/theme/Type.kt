@@ -1,4 +1,4 @@
-package com.andres.rickandmorty.ui.theme
+package com.andres.rickandmorty.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
