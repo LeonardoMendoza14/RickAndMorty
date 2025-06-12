@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.andres.rickandmorty"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.andres.rickandmorty"
