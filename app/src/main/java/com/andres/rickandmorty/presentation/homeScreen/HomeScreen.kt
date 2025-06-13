@@ -1,24 +1,23 @@
 package com.andres.rickandmorty.presentation.homeScreen
 
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.andres.rickandmorty.presentation.homeScreen.HomeContent.HomeContent
+import com.andres.rickandmorty.presentation.homeScreen.homeBottomBar.HomeBottomBar
 
 @Composable
 fun HomeScreen(navController: NavHostController){
+    val homeNavController: NavHostController = rememberNavController()
+
     Scaffold(
         topBar = {},
         content = { paddingValues ->
-            Text(
-                text = "Home",
-                modifier = Modifier.padding(paddingValues))
+            HomeContent(homeNavController = homeNavController, paddingValues)
         },
-        bottomBar = {}
+        bottomBar = { HomeBottomBar(homeNavController = homeNavController) }
     )
 }
 
