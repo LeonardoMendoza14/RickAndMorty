@@ -1,9 +1,10 @@
-package com.andres.rickandmorty.presentation.homeScreen.nav
+package com.andres.rickandmorty.presentation.ui.homeScreen.nav
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.andres.rickandmorty.presentation.ui.characters_screen.CharactersScreen
 
 @Composable
 fun HomeNavController(homeNavController: NavHostController){
@@ -12,7 +13,7 @@ fun HomeNavController(homeNavController: NavHostController){
         startDestination = HomeNavBarRoutes.Characters.route
     ){
         composable(HomeNavBarRoutes.Characters.route){
-            // TODO CharactersScreen
+            CharactersScreen()
         }
         composable(HomeNavBarRoutes.Episodes.route){
             // TODO EpisodesScreen
