@@ -1,4 +1,4 @@
-package com.andres.rickandmorty.presentation.ui.component
+package com.andres.rickandmorty.presentation.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

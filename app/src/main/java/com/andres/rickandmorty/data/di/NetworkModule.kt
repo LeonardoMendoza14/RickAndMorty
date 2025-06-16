@@ -18,19 +18,19 @@ object NetworkModule {
 
     @Singleton
     @Provides
-    fun ProvideRickMortyApiService(retrofit: Retrofit):RickMortyApiService{
+    fun provideRickMortyApiService(retrofit: Retrofit):RickMortyApiService{
         return retrofit.create(RickMortyApiService::class.java)
     }
 
     @Singleton
     @Provides
-    fun ProvideOkHttpClient():OkHttpClient{
+    fun provideOkHttpClient():OkHttpClient{
         return OkHttpClient.Builder().build()
     }
 
     @Singleton
     @Provides
-    fun ProvideRetrofit(okHttpClient: OkHttpClient):Retrofit{
+    fun provideRetrofit(okHttpClient: OkHttpClient):Retrofit{
         return Retrofit.Builder()
             .baseUrl(baseUrl)
             .client(okHttpClient)
