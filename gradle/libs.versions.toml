@@ -18,6 +18,7 @@ ksp = "1.9.23-1.0.20"
 retrofit = "2.9.0"
 okhttpLoggingInterceptor = "4.12.0"
 paging = "3.3.0"
+accompanist = "0.32.0"
 
 
 [libraries]
@@ -56,6 +57,9 @@ androidx-paging-compose = { group = "androidx.paging", name = "paging-compose", 
 
 # Coil
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coilCompose" }
+
+# Accompanist Placeholder
+accompanist-placeholder = {group = "com.google.accompanist", name = "accompanist-placeholder-material3", version.ref = "accompanist"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

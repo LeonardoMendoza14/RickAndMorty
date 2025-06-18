@@ -26,6 +26,9 @@ import com.andres.rickandmorty.presentation.ui.theme.Pink40
 import com.andres.rickandmorty.presentation.ui.theme.PurpleGrey40
 import com.andres.rickandmorty.presentation.ui.theme.colorGreenKiwi
 import com.andres.rickandmorty.presentation.ui.theme.colorRedDead
+import com.google.accompanist.placeholder.PlaceholderHighlight
+import com.google.accompanist.placeholder.material3.shimmer
+import com.google.accompanist.placeholder.placeholder
 
 @Composable
 fun CharacterCard(
@@ -34,7 +37,8 @@ fun CharacterCard(
     status: String,
     gender: String,
     image: String,
-    url: String
+    url: String,
+    isPlaceholder: Boolean = false
 ) {
     Card(
         modifier = Modifier
@@ -53,8 +57,15 @@ fun CharacterCard(
                 contentDescription = "$name image",
                 modifier = Modifier
                     .size(90.dp)
-                    .clip(RoundedCornerShape(8.dp)),
+                    .clip(RoundedCornerShape(8.dp))
+                    .placeholder(
+                        visible = isPlaceholder,
+                        highlight = PlaceholderHighlight.shimmer(),
+                        color = Color.Gray,
+                        shape = RoundedCornerShape(5.dp)
+                    ),
                 contentScale = ContentScale.Crop
+
             )
 
             Spacer(modifier = Modifier.width(12.dp))
@@ -67,27 +78,55 @@ fun CharacterCard(
                     text = "$name - id: $id",
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
-                    color = Color.White
+                    color = Color.White,
+                    modifier = Modifier
+                        .placeholder(
+                            visible = isPlaceholder,
+                            highlight = PlaceholderHighlight.shimmer(),
+                            color = Color.Gray,
+                            shape = RoundedCornerShape(5.dp)
+                        )
                 )
 
                 Text(
                     text = status,
                     fontSize = 14.sp,
                     color = if(status == "Alive") colorGreenKiwi else if (status == "unknown") Pink40 else colorRedDead,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    modifier = Modifier
+                        .padding(bottom = 8.dp)
+                        .placeholder(
+                            visible = isPlaceholder,
+                            highlight = PlaceholderHighlight.shimmer(),
+                            color = Color.Gray,
+                            shape = RoundedCornerShape(5.dp)
+                        )
                 )
 
                 Text(
                     text = "Gender",
                     fontSize = 14.sp,
                     color = PurpleGrey40,
+                    modifier = Modifier
+                        .placeholder(
+                            visible = isPlaceholder,
+                            highlight = PlaceholderHighlight.shimmer(),
+                            color = Color.Gray,
+                            shape = RoundedCornerShape(5.dp)
+                        )
                 )
 
                 Text(
                     text = gender,
                     fontSize = 14.sp,
                     color = Color.White,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    modifier = Modifier
+                        .padding(bottom = 8.dp)
+                        .placeholder(
+                            visible = isPlaceholder,
+                            highlight = PlaceholderHighlight.shimmer(),
+                            color = Color.Gray,
+                            shape = RoundedCornerShape(10.dp)
+                        )
                 )
             }
         }

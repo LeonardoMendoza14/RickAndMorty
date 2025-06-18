@@ -3,19 +3,24 @@ package com.andres.rickandmorty.presentation.ui.characters_screen
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.andres.rickandmorty.R
 import com.andres.rickandmorty.presentation.ui.characters_screen.charactersViewModel.CharactersViewModel
@@ -64,7 +70,9 @@ fun CharactersScreen(charactersViewModel: CharactersViewModel = hiltViewModel())
             active = false,
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Search, contentDescription = "Search", tint = Color.Black
+                    imageVector = Icons.Default.Search,
+                    contentDescription = "Search",
+                    tint = Color.Black
                 )
 
             },
@@ -72,33 +80,94 @@ fun CharactersScreen(charactersViewModel: CharactersViewModel = hiltViewModel())
             colors = SearchBarDefaults.colors(
                 containerColor = Color.LightGray,
 
-            ),
+                ),
             shape = SearchBarDefaults.inputFieldShape,
 
-        ){
+            ) {
 
         }
 
         LazyColumn(modifier = Modifier.padding(vertical = 8.dp)) {
-            items(characters.itemCount){
-                characters[it]?.let { characterModel ->
-                    CharacterCard(
-                        id = characterModel.id,
-                        name = characterModel.name,
-                        status = characterModel.status,
-                        gender = characterModel.gender,
-                        image = characterModel.image,
-                        url = characterModel.url
-                    )
+
+            when (characters.loadState.refresh) {
+                is LoadState.Loading -> {
+                    items(6) {
+                        CharacterCard(
+                            id = 0,
+                            name = "",
+                            image = "",
+                            status = "",
+                            gender = "",
+                            url = "",
+                            isPlaceholder = true
+                        )
+                    }
                 }
+
+                is LoadState.Error -> {
+                    item {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ){
+                            Button(onClick = { characters.retry() }) {
+                                Text("Reintentar")
+                            }
+                        }
+                    }
+                }
+
+                else -> {
+                    items(characters.itemCount) { index ->
+                        val character = characters[index]
+                        character?.let {
+                            CharacterCard(
+                                id = it.id,
+                                name = it.name,
+                                image = it.image,
+                                status = it.status,
+                                gender = it.gender,
+                                url = it.url
+                            )
+                        }
+                    }
+                }
+            }
+
+            when (characters.loadState.append) {
+                is LoadState.Loading -> {
+                    item {
+                        CircularProgressIndicator(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp)
+                                .wrapContentWidth(Alignment.CenterHorizontally)
+                        )
+                    }
+                }
+
+                is LoadState.Error -> {
+                    item {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Button(onClick = { characters.retry() }) {
+                                Text("Reintentar")
+                            }
+                        }
+                    }
+                }
+
+                else -> {}
             }
         }
 
     }
 }
 
-@Composable
 @Preview(apiLevel = 35)
+@Composable
 fun PreviewCharactersScreen() {
     CharactersScreen()
 }

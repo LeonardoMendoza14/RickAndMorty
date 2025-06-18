@@ -92,4 +92,7 @@ dependencies {
     // Coil
     implementation(libs.coil.compose)
 
+    // Compose Placeholder
+    implementation(libs.accompanist.placeholder)
+
 }

@@ -71,7 +71,7 @@ fun CharacterDetailScreen() {
                         color = colorBG.copy(alpha = 0.5f)
                     )
                     .padding(horizontal = 8.dp)
-                    .constrainAs(header){
+                    .constrainAs(header) {
                         top.linkTo(parent.top)
                         start.linkTo(parent.start)
                         end.linkTo(parent.end)
@@ -116,7 +116,7 @@ fun CharacterDetailScreen() {
                     },
 
                 ) {
-                Text("Agregar propiedades")
+                TODO("Add detail")
             }
         }
     }
