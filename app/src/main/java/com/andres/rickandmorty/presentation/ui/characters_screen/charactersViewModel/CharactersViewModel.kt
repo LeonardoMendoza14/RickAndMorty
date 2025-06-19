@@ -17,13 +17,13 @@ class CharactersViewModel @Inject constructor(
 ) : ViewModel(){
     val characters = charactersRepo.getCharacters()
 
-    private val _character = MutableStateFlow<RickMortyCharacterModel?>(null)
-    val character = _character.asStateFlow()
+    //private val _character = MutableStateFlow<RickMortyCharacterModel?>(null)
+    //val character = _character.asStateFlow()
 
-    init {
-        viewModelScope.launch {
-            _character.value = characterRepo.getCharacterById(2)
-        }
-    }
+    //init {
+    //    viewModelScope.launch {
+    //        _character.value = characterRepo.getCharacterById(2)
+    //    }
+    //}
 
 }
