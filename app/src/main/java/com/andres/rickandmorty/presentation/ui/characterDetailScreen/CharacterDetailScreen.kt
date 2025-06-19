@@ -1,26 +1,21 @@
-package com.andres.rickandmorty.presentation.components
+package com.andres.rickandmorty.presentation.ui.characterDetailScreen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.sharp.Star
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,13 +26,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import com.andres.rickandmorty.R
-import com.andres.rickandmorty.presentation.ui.characters_screen.CharactersScreen
 import com.andres.rickandmorty.presentation.ui.theme.colorBG
-import com.andres.rickandmorty.presentation.ui.theme.colorPrimary
 
 @Composable
-fun CharacterDetailScreen() {
+fun CharacterDetailScreen(navController: NavHostController) {
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -48,6 +43,7 @@ fun CharacterDetailScreen() {
             val (image, detail, header) = createRefs()
             val middleGuideline = createGuidelineFromBottom(0.5f)
             val afterMiddleGuideline = createGuidelineFromTop(0.6f)
+
             Image(
                 modifier = Modifier
                     .fillMaxSize()
@@ -79,13 +75,19 @@ fun CharacterDetailScreen() {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                IconButton(
+                    onClick = {
+                        navController.popBackStack()
+                    }
+                ) {
+                    Icon(
+                        modifier = Modifier.size(38.dp),
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "",
+                        tint = Color.White
+                    )
+                }
 
-                Icon(
-                    modifier = Modifier.size(38.dp),
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "",
-                    tint = Color.White
-                )
                 Icon(
                     modifier = Modifier.size(38.dp),
                     imageVector = Icons.Sharp.Star,
@@ -122,9 +124,8 @@ fun CharacterDetailScreen() {
     }
 }
 
-
-@Composable
 @Preview
+@Composable
 fun PreviewCharacterDetailScreen() {
-    CharacterDetailScreen()
+    CharacterDetailScreen(rememberNavController())
 }

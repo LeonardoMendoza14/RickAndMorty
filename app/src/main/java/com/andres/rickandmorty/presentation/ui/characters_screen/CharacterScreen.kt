@@ -1,5 +1,6 @@
 package com.andres.rickandmorty.presentation.ui.characters_screen
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -85,6 +86,15 @@ fun CharactersScreen(charactersViewModel: CharactersViewModel = hiltViewModel())
 
             ) {
 
+        }
+
+        Button(
+            onClick = {
+                Log.i("character",
+                    charactersViewModel.character.value?.name.toString())
+            }
+        ) {
+            Text(text = "test")
         }
 
         LazyColumn(modifier = Modifier.padding(vertical = 8.dp)) {
