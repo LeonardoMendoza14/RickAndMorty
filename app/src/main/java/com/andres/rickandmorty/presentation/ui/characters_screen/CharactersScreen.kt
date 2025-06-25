@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
@@ -28,16 +29,23 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.andres.rickandmorty.R
 import com.andres.rickandmorty.presentation.ui.characters_screen.charactersViewModel.CharactersViewModel
 import com.andres.rickandmorty.presentation.components.CharacterCard
+import com.andres.rickandmorty.presentation.ui.characters_screen.nav.CharactersRoutes
 import com.andres.rickandmorty.presentation.ui.theme.colorBG
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CharactersScreen(charactersViewModel: CharactersViewModel = hiltViewModel()) {
+fun CharactersScreen(
+    homeNavController: NavHostController,
+    charactersViewModel: CharactersViewModel = hiltViewModel()
+) {
     val characters = charactersViewModel.characters.collectAsLazyPagingItems()
 
     Column(
@@ -98,7 +106,8 @@ fun CharactersScreen(charactersViewModel: CharactersViewModel = hiltViewModel())
                             status = "",
                             gender = "",
                             url = "",
-                            isPlaceholder = true
+                            isPlaceholder = true,
+                            onClick = { }
                         )
                     }
                 }
@@ -126,7 +135,12 @@ fun CharactersScreen(charactersViewModel: CharactersViewModel = hiltViewModel())
                                 image = it.image,
                                 status = it.status,
                                 gender = it.gender,
-                                url = it.url
+                                url = it.url,
+                                onClick = {
+                                    homeNavController.navigate(CharactersRoutes.CharacterDetail.createRoute(it.id)){
+
+                                    }
+                                }
                             )
                         }
                     }
@@ -168,5 +182,5 @@ fun CharactersScreen(charactersViewModel: CharactersViewModel = hiltViewModel())
 @Preview(apiLevel = 35)
 @Composable
 fun PreviewCharactersScreen() {
-    CharactersScreen()
+    CharactersScreen(rememberNavController())
 }
