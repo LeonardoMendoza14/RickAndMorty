@@ -2,6 +2,7 @@ package com.andres.rickandmorty.presentation.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.rememberAsyncImagePainter
 import com.andres.rickandmorty.presentation.ui.theme.Pink40
 import com.andres.rickandmorty.presentation.ui.theme.colorGreenKiwi
+import com.andres.rickandmorty.presentation.ui.theme.colorGreenLive
 import com.andres.rickandmorty.presentation.ui.theme.colorRedDead
 import com.google.accompanist.placeholder.PlaceholderHighlight
 import com.google.accompanist.placeholder.material3.shimmer
@@ -36,10 +38,12 @@ fun CharacterCard(
     gender: String,
     image: String,
     url: String,
-    isPlaceholder: Boolean = false
+    isPlaceholder: Boolean = false,
+    onClick: () -> Unit
 ) {
     Card(
         modifier = Modifier
+            .clickable { onClick() }
             .padding(8.dp)
             .fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -73,17 +77,20 @@ fun CharacterCard(
                     .fillMaxWidth()
             ) {
                 DefaultTextHeader(
-                    text = "$name - id: $id"
+                    text = "$name - id: $id",
+                    isPlaceholder = isPlaceholder
                 )
 
                 DefaultTextColor(
                     text = status,
-                    textColor = (if (status == "Alive") colorGreenKiwi else if (status == "unknown") Pink40 else colorRedDead)
+                    textColor = (if (status == "Alive") colorGreenLive else if (status == "unknown") Pink40 else colorRedDead),
+                    isPlaceholder = isPlaceholder
                 )
 
                 DefaultTextData(
                     label = "Gender",
-                    data = gender
+                    data = gender,
+                    isPlaceholder = isPlaceholder
                 )
             }
         }

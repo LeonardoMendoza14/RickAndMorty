@@ -14,10 +14,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.andres.rickandmorty.presentation.ui.theme.Pink40
 import com.andres.rickandmorty.presentation.ui.theme.PurpleGrey40
-import com.andres.rickandmorty.presentation.ui.theme.colorGreenKiwi
-import com.andres.rickandmorty.presentation.ui.theme.colorRedDead
 import com.google.accompanist.placeholder.PlaceholderHighlight
 import com.google.accompanist.placeholder.material3.shimmer
 import com.google.accompanist.placeholder.placeholder
@@ -53,6 +50,7 @@ fun DefaultTextData(
                     color = labelTextBackground,
                     shape = RoundedCornerShape(labelTextBackgroundCorner)
                 )
+                .padding(horizontal = 6.dp, vertical = 2.dp)
         )
 
         Text(
@@ -72,6 +70,7 @@ fun DefaultTextData(
                     color = dataTextBackground,
                     shape = RoundedCornerShape(dataTextBackgroundCorner)
                 )
+                .padding(horizontal = 6.dp, vertical = 2.dp)
         )
     }
 }
@@ -126,7 +125,7 @@ fun DefaultTextColor(
     textSize: TextUnit = 14.sp,
     textBackground: Color = Color.Transparent,
     textBackgroundCorner: Dp = 10.dp,
-    isPlaceHolder: Boolean = false
+    isPlaceholder: Boolean = false
 ) {
     Text(
         text = text,
@@ -135,11 +134,22 @@ fun DefaultTextColor(
         color = textColor,
         modifier = Modifier
             .placeholder(
-                visible = isPlaceHolder,
+                visible = isPlaceholder,
                 highlight = PlaceholderHighlight.shimmer(),
                 color = Color.Gray,
                 shape = RoundedCornerShape(5.dp)
             )
             .background(color = textBackground, shape = RoundedCornerShape(textBackgroundCorner))
+            .padding(horizontal = 6.dp, vertical = 2.dp)
+    )
+}
+
+@Preview
+@Composable
+fun PreviewDefaultTextColor(){
+    DefaultTextColor(
+        text = "Alive",
+        textColor = Color.Green,
+        textBackground = Color.White
     )
 }
