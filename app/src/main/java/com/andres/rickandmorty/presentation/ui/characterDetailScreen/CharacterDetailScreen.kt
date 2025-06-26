@@ -215,35 +215,37 @@ fun CharacterDetailScreen(
                     Spacer(Modifier.height(16.dp))
                     HorizontalDivider()
                     Spacer(Modifier.height(8.dp))
-
-                    DefaultTextData(
-                        label = "Gender",
-                        data = character.gender,
-                        isPlaceholder = isPlaceholder
-                    )
-                    DefaultTextData(
-                        label = "Origin",
-                        data = character.origin.name,
-                        isPlaceholder = isPlaceholder
-                    )
-                    DefaultTextData(
-                        label = "Location",
-                        data = character.location.name,
-                        isPlaceholder = isPlaceholder
-                    )
-
-                    Spacer(Modifier.height(4.dp))
-                    HorizontalDivider()
-                    Spacer(Modifier.height(4.dp))
-
-                    DefaultTextColor(
-                        text = "Episodes",
-                        textColor = PurpleGrey40
-                    )
-
-                    Spacer(Modifier.height(4.dp))
-
                     LazyColumn {
+                        item {
+
+                            DefaultTextData(
+                                label = "Gender",
+                                data = character.gender,
+                                isPlaceholder = isPlaceholder
+                            )
+                            DefaultTextData(
+                                label = "Origin",
+                                data = character.origin.name,
+                                isPlaceholder = isPlaceholder
+                            )
+                            DefaultTextData(
+                                label = "Location",
+                                data = character.location.name,
+                                isPlaceholder = isPlaceholder
+                            )
+
+                            Spacer(Modifier.height(4.dp))
+                            HorizontalDivider()
+                            Spacer(Modifier.height(4.dp))
+
+                            DefaultTextColor(
+                                text = "Episodes",
+                                textColor = PurpleGrey40
+                            )
+
+                            Spacer(Modifier.height(4.dp))
+                        }
+
                         items(episodes){ episode ->
                             Text(
                                 text = " - ${episode.name}",
