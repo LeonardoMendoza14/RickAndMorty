@@ -3,6 +3,7 @@ package com.andres.rickandmorty.presentation.ui.characterDetailScreen
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -47,6 +48,7 @@ import com.andres.rickandmorty.R
 import com.andres.rickandmorty.presentation.components.DefaultTextColor
 import com.andres.rickandmorty.presentation.components.DefaultTextData
 import com.andres.rickandmorty.presentation.components.DefaultTextHeader
+import com.andres.rickandmorty.presentation.components.DefaultTopBar
 import com.andres.rickandmorty.presentation.components.FavIcon
 import com.andres.rickandmorty.presentation.ui.characterDetailScreen.characterDetailViewModel.CharacterDetailViewModel
 import com.andres.rickandmorty.presentation.ui.theme.PurpleGrey40
@@ -93,7 +95,8 @@ fun CharacterDetailScreen(
                         bottom.linkTo(afterMiddleGuideline)
                         width = Dimension.fillToConstraints
                         height = Dimension.fillToConstraints
-                    }.placeholder(
+                    }
+                    .placeholder(
                         visible = isPlaceholder,
                         highlight = PlaceholderHighlight.shimmer(),
                         color = Color.Gray,
@@ -106,42 +109,18 @@ fun CharacterDetailScreen(
                 ),
                 contentDescription = ""
             )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-                    .background(
-                        color = colorBG.copy(alpha = 0.5f)
-                    )
-                    .padding(horizontal = 8.dp)
-                    .constrainAs(header) {
-                        top.linkTo(parent.top)
-                        start.linkTo(parent.start)
-                        end.linkTo(parent.end)
-                    },
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                IconButton(
-                    onClick = {
-                        homeNavController.popBackStack()
-                    }
-                ) {
-                    Icon(
-                        modifier = Modifier.size(38.dp),
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "",
-                        tint = Color.White
-                    )
-                }
 
-                FavIcon(
-                    isFavorite = viewModel.isFavourite.value,
-                    onClick = {
-                        viewModel.toggleFavourite()
-                    }
+            Box(Modifier
+                .constrainAs(header) {
+                    top.linkTo(parent.top)
+                    start.linkTo(parent.start)
+                    end.linkTo(parent.end)
+                }) {
+                DefaultTopBar(
+                    navController = homeNavController,
+                    isFavourite = viewModel.isFavourite.value,
+                    onClick = { viewModel.toggleFavourite() }
                 )
-
             }
 
             Column (
