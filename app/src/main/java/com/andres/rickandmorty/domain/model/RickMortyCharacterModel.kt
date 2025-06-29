@@ -1,5 +1,6 @@
 package com.andres.rickandmorty.domain.model
 
+import androidx.compose.runtime.MutableState
 import com.andres.rickandmorty.data.rickMortyApiService.character.rickMortyCharacterResponse.RickMortyLocationResponse
 
 data class RickMortyCharacterModel(

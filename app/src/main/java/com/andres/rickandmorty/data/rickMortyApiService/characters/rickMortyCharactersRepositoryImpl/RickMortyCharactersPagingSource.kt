@@ -14,15 +14,12 @@ class RickMortyCharactersPagingSource @Inject constructor(val apiService: RickMo
     }
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, RickMortyCharactersModel> {
-        Log.i("debug", "En clase RickMortyCharactersPagingSource")
         return try {
             val page = params.key ?: 1
             val response = apiService.getCharacters(page)
             val characters = response.body()?.results ?: emptyList()
             val nextPage = if (response.body()?.info?.next != null) page + 1 else null
             val prevPage = if (page > 1) page - 1 else null
-
-            Log.i("debug", "datos preparados para retornarlos")
 
             LoadResult.Page(
                 data = characters.map {

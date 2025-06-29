@@ -18,8 +18,10 @@ class RickMortyEpisodesRepositoryImpl @Inject constructor(
                 id = it.id,
                 name = it.name,
                 airDate = it.air_date,
+                characters = it.characters,
                 episode = it.episode,
-                url = it.url
+                url = it.url,
+                created = it.created
             )
         }
     }
@@ -33,8 +35,10 @@ class RickMortyEpisodesRepositoryImpl @Inject constructor(
                 id = it.id,
                 name = it.name,
                 airDate = it.air_date,
+                characters = it.characters,
                 episode = it.episode,
-                url = it.url
+                url = it.url,
+                created = it.created
             )
         }
 
