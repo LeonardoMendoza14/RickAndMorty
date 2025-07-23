@@ -25,4 +25,11 @@ class RickMortyCharactersRepositoryImpl @Inject constructor(
         ).flow
 
     }
+
+    override fun getCharactersByQuery(query: String): Flow<PagingData<RickMortyCharactersModel>> {
+        return Pager(
+            config = PagingConfig(pageSize = PAGE_SIZE, prefetchDistance = PREFETCH_DISTANCE),
+            pagingSourceFactory = { RickMortyCharacterQueryPagingSource(rickMortyApiService, query) }
+        ).flow
+    }
 }

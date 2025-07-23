@@ -3,6 +3,7 @@ package com.andres.rickandmorty.data.rickMortyApiService
 import com.andres.rickandmorty.data.rickMortyApiService.character.rickMortyCharacterResponse.RickMortyCharacterResponseWrapper
 import com.andres.rickandmorty.data.rickMortyApiService.characters.rickMortyCharactersResponse.RickMortyCharactersResponseWrapper
 import com.andres.rickandmorty.data.rickMortyApiService.episode.rickMortyEpisodeResponse.RickMortyEpisodeResponseWrapper
+import com.andres.rickandmorty.data.rickMortyApiService.episodes.rickMortyEpisodesResponse.RickMortyEpisodesByQueryResponseWrapper
 import com.andres.rickandmorty.data.rickMortyApiService.episodes.rickMortyEpisodesResponse.RickMortyEpisodesResponseWrapper
 import retrofit2.Response
 import retrofit2.http.GET
@@ -20,6 +21,12 @@ interface RickMortyApiService {
     @GET("character/{ids}")
     suspend fun getCharactersById(@Path("ids") ids: String): Response<List<RickMortyCharacterResponseWrapper>>
 
+    @GET("character")
+    suspend fun getCharactersByQuery(
+        @Query("name") name: String,
+        @Query("page") page: Int
+    ): Response<RickMortyCharactersResponseWrapper>
+
     @GET("episode")
     suspend fun getEpisodes(@Query("page") page: Int): Response<RickMortyEpisodeResponseWrapper>
 
@@ -28,5 +35,11 @@ interface RickMortyApiService {
 
     @GET("episode/{id}")
     suspend fun getEpisodeById(@Path("id") id: String): Response<RickMortyEpisodesResponseWrapper>
+
+    @GET("episode")
+    suspend fun getEpisodesByQuery(
+        @Query("name") name: String,
+        @Query("page") page: Int
+    ): Response<RickMortyEpisodesByQueryResponseWrapper>
 
 }

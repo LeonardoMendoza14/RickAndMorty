@@ -6,4 +6,6 @@ import kotlinx.coroutines.flow.Flow
 
 interface RickMortyCharactersRepository {
     fun getCharacters(): Flow<PagingData<RickMortyCharactersModel>>
+
+    fun getCharactersByQuery(query: String): Flow<PagingData<RickMortyCharactersModel>>
 }

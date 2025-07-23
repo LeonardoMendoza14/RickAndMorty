@@ -19,6 +19,7 @@ retrofit = "2.9.0"
 okhttpLoggingInterceptor = "4.12.0"
 paging = "3.3.0"
 accompanist = "0.32.0"
+room = "2.6.1"
 
 
 [libraries]
@@ -61,10 +62,17 @@ coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coi
 # Accompanist Placeholder
 accompanist-placeholder = {group = "com.google.accompanist", name = "accompanist-placeholder-material3", version.ref = "accompanist"}
 
+# Room
+androidx-room-runtime = {group = "androidx.room", name = "room-runtime", version.ref = "room"}
+androidx-room-compiler = {group = "androidx.room", name = "room-compiler", version.ref = "room"}
+androidx-room-ktx = {group = "androidx-room", name = "room-ktx", version.ref = "room"}
+androidx-room-paging = {group = "androidx.room", name = "room-paging", version.ref = "room"}
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room = {id = "androidx.room", version.ref = "room"}
 
 
