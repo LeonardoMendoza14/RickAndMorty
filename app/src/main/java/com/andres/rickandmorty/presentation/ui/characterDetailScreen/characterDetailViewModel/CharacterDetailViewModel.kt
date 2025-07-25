@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.util.fastJoinToString
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.andres.rickandmorty.data.local.dao.FavCharacterDao
+import com.andres.rickandmorty.data.local.entities.FavCharacterEntity
 import com.andres.rickandmorty.domain.model.RickMortyCharacterModel
 import com.andres.rickandmorty.domain.model.RickMortyEpisodeModel
 import com.andres.rickandmorty.domain.repository.RickMortyCharacterRepository
@@ -18,7 +20,8 @@ import javax.inject.Inject
 @HiltViewModel
 class CharacterDetailViewModel @Inject constructor(
     private val characterRepository: RickMortyCharacterRepository,
-    private val episodeRepository: RickMortyEpisodesRepository
+    private val episodeRepository: RickMortyEpisodesRepository,
+    private val dao: FavCharacterDao
 ) : ViewModel(){
 
     var isFavourite = mutableStateOf(false)
@@ -32,6 +35,8 @@ class CharacterDetailViewModel @Inject constructor(
     fun getCharacterDetails(id: Int){
         viewModelScope.launch() {
             _characterDetail.value = characterRepository.getCharacterById(id)
+            isFavourite.value = dao.isCharacterInDatabase(id)
+
 
             val ids = characterDetail.value?.episode?.mapNotNull {
                 it.substringAfterLast("/")
@@ -49,7 +54,24 @@ class CharacterDetailViewModel @Inject constructor(
     }
 
     fun toggleFavourite(){
-        isFavourite.value = !isFavourite.value
+        viewModelScope.launch {
+            if(isFavourite.value == false){
+                dao.insertFavCharacter(
+                    FavCharacterEntity(
+                        id = characterDetail.value?.id ?: 0,
+                        name = characterDetail.value?.name ?: "",
+                        status = characterDetail.value?.status ?: "",
+                        gender = characterDetail.value?.gender ?: "",
+                        image = characterDetail.value?.image ?: "",
+                        url = characterDetail.value?.url ?: ""
+                    )
+                )
+                isFavourite.value = !isFavourite.value
+            }else{
+                dao.deleteFavCharacter(characterDetail.value?.id ?: 0)
+                isFavourite.value = !isFavourite.value
+            }
+        }
 
     }
 

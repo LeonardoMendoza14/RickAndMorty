@@ -10,6 +10,7 @@ import com.andres.rickandmorty.presentation.ui.characterDetailScreen.CharacterDe
 import com.andres.rickandmorty.presentation.ui.characters_screen.CharactersScreen
 import com.andres.rickandmorty.presentation.ui.characters_screen.nav.CharactersRoutes
 import com.andres.rickandmorty.presentation.ui.episodesScreen.EpisodesScreen
+import com.andres.rickandmorty.presentation.ui.favScreen.FavScreen
 
 @Composable
 fun HomeNavController(homeNavController: NavHostController){
@@ -33,7 +34,7 @@ fun HomeNavController(homeNavController: NavHostController){
             EpisodesScreen(homeNavController)
         }
         composable(HomeNavBarRoutes.Favorites.route){
-            // TODO FavoritesScreen
+            FavScreen(homeNavController)
         }
     }
 }
