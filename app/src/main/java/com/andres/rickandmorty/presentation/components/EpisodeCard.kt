@@ -45,6 +45,8 @@ fun EpisodeCard(
     episode: String,
     created: String,
     isPlaceholder: Boolean = false,
+    isFavourite: Boolean = false,
+    onClickFav: () -> Unit = {},
     onClick: (Int, List<String>) -> Unit
 ) {
 
@@ -72,16 +74,29 @@ fun EpisodeCard(
                     modifier = Modifier
                         .fillMaxWidth()
                 ) {
-                    DefaultTextHeader(
-                        text = "$name - id: $id",
-                        isPlaceholder = isPlaceholder
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column {
+                            DefaultTextHeader(
+                                text = "$name - id: $id",
+                                isPlaceholder = isPlaceholder
+                            )
 
-                    DefaultTextColor(
-                        text = airDate,
-                        textColor = colorGreenEndo,
-                        isPlaceholder = isPlaceholder
-                    )
+                            DefaultTextColor(
+                                text = airDate,
+                                textColor = colorGreenEndo,
+                                isPlaceholder = isPlaceholder
+                            )
+                        }
+
+                        FavIcon(
+                            isFavorite = isFavourite,
+                            onClick = { onClickFav() }
+                        )
+
+                    }
 
                     DefaultTextData(
                         label = "Episode",

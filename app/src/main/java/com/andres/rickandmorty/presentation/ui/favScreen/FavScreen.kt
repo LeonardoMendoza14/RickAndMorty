@@ -1,5 +1,6 @@
 package com.andres.rickandmorty.presentation.ui.favScreen
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,9 +28,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
-import androidx.room.util.query
 import com.andres.rickandmorty.presentation.components.CharacterCard
+import com.andres.rickandmorty.presentation.components.EpisodeCard
 import com.andres.rickandmorty.presentation.ui.characters_screen.nav.CharactersRoutes
 import com.andres.rickandmorty.presentation.ui.favScreen.favScreenViewModel.FavScreenViewModel
 import com.andres.rickandmorty.presentation.ui.favScreen.favScreenViewModel.QueryType
@@ -82,7 +83,7 @@ fun FavScreenTopAppBar(
             colors = ButtonDefaults.buttonColors(containerColor = if(queryType == QueryType.EPISODE) colorGreenLive else Color.Transparent)
         ) {
             Text(
-                text = "Characters",
+                text = "Episodes",
                 color = if(queryType == QueryType.EPISODE) Color.White else Color.LightGray
             )
         }
@@ -95,12 +96,16 @@ fun FavScreenContent(
     viewModel: FavScreenViewModel = hiltViewModel(),
     homeNavController: NavHostController
 ) {
+
+    val episodes = viewModel.episodes.collectAsState()
+
     Box(
         modifier = Modifier
             .padding(paddingValues)
             .fillMaxSize()
             .background(Color.Black)
     ){
+
         LazyColumn {
             when(viewModel.query.value){
 
@@ -124,7 +129,29 @@ fun FavScreenContent(
                     }
                 }
 
-                else -> {}
+                QueryType.EPISODE -> {
+                    items(episodes.value) {
+                        Log.e("ITEM_EPISODE", "${it.name}")
+                        it.let {
+                            EpisodeCard(
+                                id = it.id,
+                                name = it.name,
+                                airDate = it.airDate,
+                                characters = it.characters,
+                                characterList = viewModel.charactersByEpisode[it.id],
+                                episode = it.episode,
+                                created = it.created,
+                                isFavourite = true,
+                                onClickFav = {
+                                    viewModel.deleteFavEpisode(it.id)
+                                },
+                                onClick = { episodeId, characterUrls ->
+                                    viewModel.getCharacterList(episodeId, characterUrls)
+                                }
+                            )
+                        }
+                    }
+                }
 
             }
         }

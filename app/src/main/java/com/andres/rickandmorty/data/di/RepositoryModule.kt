@@ -2,7 +2,9 @@ package com.andres.rickandmorty.data.di
 
 import com.andres.rickandmorty.data.local.RickMortyDatabase
 import com.andres.rickandmorty.data.local.dao.FavCharacterDao
+import com.andres.rickandmorty.data.local.dao.FavEpisodeDao
 import com.andres.rickandmorty.data.local.repositoryImpl.RickMortyFavCharacterLocalRepositoryImpl
+import com.andres.rickandmorty.data.local.repositoryImpl.RickMortyFavEpisodeLocalRepositoryImpl
 import com.andres.rickandmorty.data.rickMortyApiService.RickMortyApiService
 import com.andres.rickandmorty.data.rickMortyApiService.character.rickMortyCharacterRepository.RickMortyCharacterRepositoryImpl
 import com.andres.rickandmorty.data.rickMortyApiService.characters.rickMortyCharactersRepositoryImpl.RickMortyCharactersRepositoryImpl
@@ -13,6 +15,7 @@ import com.andres.rickandmorty.domain.repository.RickMortyCharactersRepository
 import com.andres.rickandmorty.domain.repository.RickMortyEpisodeRepository
 import com.andres.rickandmorty.domain.repository.RickMortyEpisodesRepository
 import com.andres.rickandmorty.domain.repository.RickMortyFavCharacterLocalRepository
+import com.andres.rickandmorty.domain.repository.RickMortyFavEpisodeLocalRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -47,5 +50,11 @@ object RepositoryModule {
         return RickMortyFavCharacterLocalRepositoryImpl(dao)
 
     }
+
+    @Provides
+    fun provideRickMortyFavEpisodeLocalRepository(dao: FavEpisodeDao): RickMortyFavEpisodeLocalRepository {
+        return RickMortyFavEpisodeLocalRepositoryImpl(dao)
+    }
+
 
 }

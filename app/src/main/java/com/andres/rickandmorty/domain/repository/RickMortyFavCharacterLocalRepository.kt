@@ -3,6 +3,7 @@ package com.andres.rickandmorty.domain.repository
 import com.andres.rickandmorty.data.local.dao.FavCharacterDao
 import com.andres.rickandmorty.data.local.entities.FavCharacterEntity
 import com.andres.rickandmorty.domain.model.RickMortyCharactersModel
+import com.andres.rickandmorty.domain.model.RickMortyEpisodeModel
 import kotlinx.coroutines.flow.Flow
 
 interface RickMortyFavCharacterLocalRepository {

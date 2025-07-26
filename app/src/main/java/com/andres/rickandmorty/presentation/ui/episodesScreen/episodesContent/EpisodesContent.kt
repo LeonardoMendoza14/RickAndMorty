@@ -1,5 +1,6 @@
 package com.andres.rickandmorty.presentation.ui.episodesScreen.episodesContent
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -38,6 +39,9 @@ fun EpisodesContent(
     viewModel: EpisodesViewModel = hiltViewModel()){
 
     val query = viewModel.query.collectAsState().value
+
+    val favoriteEpisodeIds = viewModel.favorites.collectAsState().value
+
 
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -96,6 +100,8 @@ fun EpisodesContent(
             items(episodes.itemCount){index ->
                 val episode = episodes[index]
                 episode?.let {
+                    val isFav = favoriteEpisodeIds.contains(it.id)
+
                     EpisodeCard(
                         id = it.id,
                         name = it.name,
@@ -104,6 +110,10 @@ fun EpisodesContent(
                         characterList = viewModel.charactersByEpisode[it.id],
                         episode = it.episode,
                         created = it.created,
+                        isFavourite = isFav,
+                        onClickFav = {
+                            viewModel.onFavClick(id = it.id, episode = it)
+                        },
                         onClick = { episodeId, characterUrls ->
                             viewModel.getCharacterList(episodeId, characterUrls)
                         }

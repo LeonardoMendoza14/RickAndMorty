@@ -23,7 +23,10 @@ object LocalModule {
     @Singleton
     @Provides
     fun provideRoom(@ApplicationContext context: Context): RickMortyDatabase =
-        Room.databaseBuilder(context, RickMortyDatabase::class.java, DATABASE_NAME).build()
+        Room.databaseBuilder(context, RickMortyDatabase::class.java, DATABASE_NAME).fallbackToDestructiveMigration().build()
 
+    @Singleton
+    @Provides
+    fun profideFavEpisodeDao(database: RickMortyDatabase) = database.getFavEpisodeDao()
 
 }
